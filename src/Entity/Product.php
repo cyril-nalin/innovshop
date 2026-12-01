@@ -34,8 +34,6 @@ class Product
     #[ORM\ManyToMany(targetEntity: Category::class, inversedBy: 'products')]
     private Collection $categories;
 
-    #[ORM\OneToOne(mappedBy: 'product', cascade: ['persist', 'remove'])]
-    private ?CatalogProduct $catalogProduct = null;
 
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $image = null;
@@ -118,23 +116,6 @@ class Product
     public function removeCategory(Category $category): static
     {
         $this->categories->removeElement($category);
-
-        return $this;
-    }
-
-    public function getCatalogProduct(): ?CatalogProduct
-    {
-        return $this->catalogProduct;
-    }
-
-    public function setCatalogProduct(CatalogProduct $catalogProduct): static
-    {
-        // set the owning side of the relation if necessary
-        if ($catalogProduct->getProduct() !== $this) {
-            $catalogProduct->setProduct($this);
-        }
-
-        $this->catalogProduct = $catalogProduct;
 
         return $this;
     }
